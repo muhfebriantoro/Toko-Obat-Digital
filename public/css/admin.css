@@ -1,0 +1,452 @@
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 260px;
+            background-color: #20a4f3;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100%;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-brand .logo-box {
+            background: #fff;
+            color: #20a4f3;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .sidebar-search {
+            padding: 15px 20px;
+        }
+
+        .sidebar-search input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 10px 0;
+            flex: 1;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+
+        .sidebar-menu li.active a,
+        .sidebar-menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        img {
+        width: 30px;  /* Menentukan lebar gambar */
+        height: 30px; /* Menentukan tinggi gambar */
+        }
+
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            transition: margin 0.3s ease;
+        }
+
+        /* Top Navbar */
+        .top-navbar {
+            background-color: #20a4f3;
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            text-decoration: underline;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Dashboard Container & Content Sections */
+        .container {
+            padding: 30px;
+            flex: 1;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Welcome Banner (Home) */
+        .welcome-banner {
+            background-color: #20a4f3;
+            color: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(32, 164, 243, 0.3);
+        }
+
+        .welcome-banner h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-banner p {
+            font-size: 14px;
+            opacity: 0.95;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Section Header & Table Styling (CRUD Area) */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .btn-add {
+            background-color: #00fa9a;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: #00e68a;
+        }
+
+        .table-responsive {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #fcfdfe;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-edit {
+            background-color: #3b82f6;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-delete {
+            background-color: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Modal Sederhana untuk Form CRUD */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-cancel {
+            background: #cbd5e1;
+            color: #333;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            background: #20a4f3;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Media Query untuk Responsivitas */
+        @media screen and (max-width: 768px) {
+            .sidebar {
+                left: -260px;
+            }
+            .sidebar.active {
+                left: 0;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none; /* Disembunyikan di mobile krn sudah ada sidebar */
+            }
+        }
+/* ---------- Info user & tombol Logout (PHP session) ---------- */
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.btn-logout {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-logout:hover { background: #dc2626; }
+
+/* ---------- Footer sidebar: info user & Logout ---------- */
+.sidebar-footer {
+    padding: 16px 20px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+.sidebar-user { font-size: 13px; margin-bottom: 10px; opacity: 0.95; }
+.sidebar-footer form { margin: 0; }
+.sidebar-footer .btn-logout { width: 100%; padding: 10px 18px; }
+
+/* ---------- Pesan hasil CRUD (flash) ---------- */
+.flash {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+.flash-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.flash-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.empty-row     { text-align: center; color: #64748b; padding: 28px 20px; }
+
+/* ---------- Gambar kategori ---------- */
+.thumb { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; background: #f1f5f9; display: block; }
+.no-img { color: #94a3b8; }
+.preview-wrap { display: none; align-items: center; gap: 12px; margin-top: 10px; }
+.preview-wrap img { width: 64px; height: 64px; object-fit: contain; border-radius: 8px; background: #f1f5f9; }
+.preview-wrap small { color: #64748b; font-size: 12px; }
+.form-group input[type="file"] { padding: 8px; font-size: 13px; }
+
+/* ---------- Widget dashboard (jumlah data) ---------- */
+.widget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+.widget {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px;
+    border-radius: 16px;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+a.widget:hover { transform: translateY(-3px); }
+.widget-label { font-size: 13px; font-weight: 600; opacity: 0.95; }
+.widget-value { font-size: 40px; font-weight: 700; line-height: 1.1; }
+.widget-value-sm { font-size: 22px; padding: 9px 0; white-space: nowrap; }
+.widget-note { font-size: 12px; opacity: 0.9; }
+.widget-blue   { background: linear-gradient(135deg, #20a4f3, #1b84c4); }
+.widget-green  { background: linear-gradient(135deg, #10b981, #0b8a60); }
+.widget-purple { background: linear-gradient(135deg, #8b5cf6, #6d3fd6); }
+.widget-orange { background: linear-gradient(135deg, #f59e0b, #c97f06); }
+
+.widget-panel { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.widget-panel h3 { font-size: 16px; margin-bottom: 14px; color: #333; }
+.status-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.status-box {
+    flex: 1 1 140px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-radius: 12px; background: #f8fafc;
+    border: 1px solid #e2e8f0; text-decoration: none; color: #333;
+}
+.status-box strong { font-size: 24px; }
+
+/* ---------- Badge status & tombol cetak PDF ---------- */
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-selesai  { background: #dcfce7; color: #166534; }
+.badge-diproses { background: #dbeafe; color: #1e40af; }
+.badge-tertunda { background: #fef3c7; color: #92400e; }
+
+.pdf-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 14px; flex-wrap: wrap; }
+.pdf-bar select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+.btn-pdf { background: #ef4444; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.btn-pdf:hover { background: #dc2626; }
+
+td.nowrap { white-space: nowrap; }
+#trx-kode { background: #f1f5f9; color: #64748b; }
